@@ -1,5 +1,11 @@
 # 版本记录
 
+## [6.6.0] - 发布说明
+
+开屏图片按展示区域适配。留白较大时完整显示图片，并用同图模糊背景填充留白。
+
+CocoaPods 用户请将 Podfile 中的旧版本声明替换为 `pod 'YTIFLYADLib', :podspec => 'https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib.podspec'`，再运行 `pod install`。
+
 ## [6.5.5] - 发布说明
 
 <!-- ifly-release-status: {"version":"6.5.5","status":"FAST_UNVERIFIED","distribution":"tos","releaseUrl":"https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/fast-release-record.json"} -->
