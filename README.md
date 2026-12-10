@@ -1,9 +1,9 @@
 # YTIFLYADLib iOS SDK
 
 <!-- ifly-fast-release-notice:start -->
-当前版本：`6.5.5`。本版尚未完成安装、构建与广告展示验证，请先在宿主 App 中联调。
+当前版本：`6.6.0`。本版尚未完成安装、构建与广告展示验证，请先在宿主 App 中联调。
 
-<!-- ifly-release-status: {"version":"6.5.5","status":"FAST_UNVERIFIED","distribution":"tos","releaseUrl":"https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/fast-release-record.json"} -->
+<!-- ifly-release-status: {"version":"6.6.0","status":"FAST_UNVERIFIED","distribution":"tos","releaseUrl":"https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/fast-release-record.json"} -->
 
 <!-- ifly-fast-release-notice:end -->
 
@@ -17,11 +17,11 @@
 
 | 接入方式 | 独立示例 | 首次准备 |
 | --- | --- | --- |
+| SwiftPM | [YTIFLYADLibSwiftPMSimple](YTIFLYADLibSwiftPMSimple/README.md) | 打开 workspace，解析远程 6.6.0 包 |
 | CocoaPods | [YTIFLYADLibSimple](YTIFLYADLibSimple/README.md) | 在示例目录运行 `pod install` |
-| SwiftPM | [YTIFLYADLibSwiftPMSimple](YTIFLYADLibSwiftPMSimple/README.md) | 打开 workspace，解析远程 6.5.5 包 |
 | 手动集成 | [YTIFLYADLibManualSimple](YTIFLYADLibManualSimple/README.md) | 运行示例内 `准备SDK.py`，再打开 workspace |
 
-三种接入示例的依赖均固定为 SDK `6.5.5`；各方式的验证范围见对应示例 README，接入后仍需在实际宿主 App 中验证广告展示与业务流程。
+三种接入示例的依赖均固定为 SDK `6.6.0`；各方式的验证范围见对应示例 README，接入后仍需在实际宿主 App 中验证广告展示与业务流程。
 
 ## 能力与接入身份
 
@@ -38,7 +38,7 @@
 | framework / 导入模块 | `YTIFLYADLib` |
 | 外置资源 | `YTAdvSDK.bundle` |
 | 链接要求 | 静态 XCFramework；最终 App 保留 `$(inherited)` 和 `-ObjC`，选择 **Do Not Embed** |
-| 同一 App 的选择 | CocoaPods、SwiftPM、手动集成三选一；只安装一份 SDK 发行包 |
+| 同一 App 的选择 | Swift Package Manager（推荐）、CocoaPods、手动集成三选一；只安装一份 SDK 发行包 |
 
 类和协议使用 `YTIFLY` 前缀，公开方法和回调使用 `ytifly_` 前缀；初始化方法和属性以公开声明为准。YT 不支持与通用版或其他定制版同时链接，前缀不同也不代表能够共存。
 
@@ -58,7 +58,13 @@
 
 ## 安装
 
-推荐通过 CocoaPods 官方 trunk 安装精确版本，将 `YourApp` 替换为实际 target：
+### Swift Package Manager（推荐）
+
+在 Xcode 添加 `https://github.com/LJMcarryu/YTIFLYADLib_iOS.git`，选择 Exact Version `6.6.0`，按安装指南选择 Product 并配置宿主链接与资源。
+
+### CocoaPods
+
+CocoaPods 使用同版 TOS Podspec：
 
 ```ruby
 source 'https://cdn.cocoapods.org/'
@@ -66,7 +72,7 @@ platform :ios, '11.0'
 
 target 'YourApp' do
   use_frameworks!
-  pod 'YTIFLYADLib', '6.5.5'
+  pod 'YTIFLYADLib', :podspec => 'https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib.podspec'
 end
 ```
 
@@ -75,7 +81,7 @@ pod install
 open YourApp.xcworkspace
 ```
 
-CocoaPods 自动投递 `YTAdvSDK.bundle`、传播 `-ObjC` 并处理 `AdSupport` 与弱链接 `AppTrackingTransparency`。直接使用 CocoaPods trunk 的 Pod 名称和固定版本。
+CocoaPods 自动投递 `YTAdvSDK.bundle`、传播 `-ObjC` 并处理 `AdSupport` 与弱链接 `AppTrackingTransparency`。直接使用 CocoaPods 同版 TOS Podspec 的 Pod 名称和固定版本。
 
 手动集成的完整包资产名、资源和链接设置见[安装方式](docs/接入指南/安装方式.md)。
 

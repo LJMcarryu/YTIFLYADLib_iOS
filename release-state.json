@@ -4,38 +4,54 @@
   "distributionBackend": "tos",
   "phase": "FAST_PUBLISHED",
   "verification": "not-run",
-  "version": "6.5.5",
+  "version": "6.6.0",
   "channel": "yt",
   "repository": "LJMcarryu/YTIFLYADLib_iOS",
-  "releaseRecordUrl": "https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/fast-release-record.json",
+  "releaseRecordUrl": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/fast-release-record.json",
   "assets": [
     {
-      "name": "YTIFLYADLib-6.5.5.zip",
-      "size": 3032539,
-      "sha256": "e2ecee11d86baf90f59c6ba30afc15bfca1ca35c141dddde1d3d1678773a8620",
-      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/YTIFLYADLib-6.5.5.zip",
-      "key": "ios_sdk/6.5.5/yt/YTIFLYADLib-6.5.5.zip"
+      "name": "YTIFLYADLib-6.6.0.zip",
+      "size": 3228472,
+      "sha256": "40f8b96e67e74ca2f703b4e8b643f3ca4d58d79c2f5c93efc5ffa95390e171d1",
+      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib-6.6.0.zip",
+      "key": "ios_sdk/6.6.0/yt/YTIFLYADLib-6.6.0.zip"
     },
     {
       "name": "YTIFLYADLib.xcframework.zip",
-      "size": 2978682,
-      "sha256": "11f3d713c4a39130f93510ec98b7603f04c25eaf431f656d939ccccd65a79f86",
-      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/YTIFLYADLib.xcframework.zip",
-      "key": "ios_sdk/6.5.5/yt/YTIFLYADLib.xcframework.zip"
+      "size": 3192114,
+      "sha256": "bdc6ac61042ad5583f8d56b7984e632db59845ebcf5df8a409a198dae208e518",
+      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib.xcframework.zip",
+      "key": "ios_sdk/6.6.0/yt/YTIFLYADLib.xcframework.zip"
     },
     {
       "name": "checksums.txt",
       "size": 290,
-      "sha256": "b40cbfa18e197ea30846e1b2f92c0e1fbdf0a38b1c5424ef7c51b8bd790ffd41",
-      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/checksums.txt",
-      "key": "ios_sdk/6.5.5/yt/checksums.txt"
+      "sha256": "d0ad83b2d4edbd7701c44e3ea78889198f289fe37892168a3529b86e4b8fb7cf",
+      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/checksums.txt",
+      "key": "ios_sdk/6.6.0/yt/checksums.txt"
     },
     {
       "name": "delivery-manifest.json",
       "size": 1067,
-      "sha256": "fc0eeaa63a0b64d73f59c22a98d818c47c03242068bd92efc53d65a90dc6cef9",
-      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/delivery-manifest.json",
-      "key": "ios_sdk/6.5.5/yt/delivery-manifest.json"
+      "sha256": "600470f2b1b2848fcc9078359f6599d1b07df27db6e68028bdd4b7a823003678",
+      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/delivery-manifest.json",
+      "key": "ios_sdk/6.6.0/yt/delivery-manifest.json"
+    },
+    {
+      "name": "YTIFLYADLib.podspec",
+      "size": 946,
+      "sha256": "26448e34c15868ba7a13679438a15191deb27d60a2428412153b1addff38fa84",
+      "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib.podspec",
+      "key": "ios_sdk/6.6.0/yt/YTIFLYADLib.podspec"
     }
-  ]
+  ],
+  "podspecDelivery": "tos",
+  "tosPodspec": {
+    "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib.podspec",
+    "sha256": "26448e34c15868ba7a13679438a15191deb27d60a2428412153b1addff38fa84",
+    "status": "verified"
+  },
+  "cocoapodsTrunk": {
+    "status": "not-in-scope"
+  }
 }

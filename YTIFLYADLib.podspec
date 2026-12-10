@@ -3,11 +3,11 @@
 Pod::Spec.new do |s|
   s.name = 'YTIFLYADLib'
   s.module_name = 'YTIFLYADLib'
-  s.version = '6.5.5'
+  s.version = '6.6.0'
   s.summary = '优推定制 YTIFLYADLib：开屏与插屏，支持图片和视频。'
   s.homepage = 'https://github.com/LJMcarryu/YTIFLYADLib_iOS'
   s.author = { 'IFLY' => '讯飞AI营销' }
-  s.source = { :http => 'https://download-adsdk.voiceads.cn/ios_sdk/6.5.5/yt/YTIFLYADLib-6.5.5.zip' }
+  s.source = { :http => 'https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib-6.6.0.zip', :sha256 => '40f8b96e67e74ca2f703b4e8b643f3ca4d58d79c2f5c93efc5ffa95390e171d1' }
   s.license = { :type => 'MIT', :file => 'LICENSE' }
 
   s.platform = :ios, '11.0'

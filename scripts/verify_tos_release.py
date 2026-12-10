@@ -14,7 +14,7 @@ CHANNELS = {
     "general": ("IFLYADLib.podspec", "IFLYADLib-modelA-{version}.zip",
         {"IFLYAd" + name: "IFLYAd" + name + ".xcframework.zip"
          for name in ("Core", "VideoUI", "Banner", "Splash", "Interstitial", "NativeFeed", "Reward")}),
-    "zjys": ("ZJ_YSAdSDK.podspec", "ZJ_YSAdSDK-{version}.zip", {"ZJ_YSAdSDK": "ZJ_YSAdSDK.xcframework.zip"}),
+    "zjys": ("ZJ_IFLYAdSDK.podspec", "ZJ_IFLYAdSDK-{version}.zip", {"ZJ_IFLYAdSDK": "ZJ_IFLYAdSDK.xcframework.zip"}),
     "ys": ("YSIFLYADLib.podspec", "YSIFLYADLib-{version}.zip", {"YSIFLYADLib": "YSIFLYADLib.xcframework.zip"}),
     "yt": ("YTIFLYADLib.podspec", "YTIFLYADLib-{version}.zip", {"YTIFLYADLib": "YTIFLYADLib.xcframework.zip"}),
     "youku": ("YKIFLYADLib.podspec", "YKIFLYADLib-{version}.zip", {"IFLYADLib": "IFLYADLib.xcframework.zip"}),
@@ -52,13 +52,18 @@ def inventory_digest(assets):
         ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
-def verify_inventory(assets, channel, version):
+def verify_inventory(assets, channel, version, *, podspec_delivery="trunk"):
     if not isinstance(assets, list) or not all(isinstance(a, dict) for a in assets):
         raise ValueError("TOS 库存必须为对象列表")
     names = [a.get("name") for a in assets]
     if not all(isinstance(name, str) for name in names) or len(set(names)) != len(names):
         raise ValueError("TOS 库存名称非法或重复")
-    if set(names) != expected_asset_names(channel, version):
+    expected = expected_asset_names(channel, version)
+    if podspec_delivery == "tos":
+        expected.add(CHANNELS[channel][0])
+    elif podspec_delivery != "trunk":
+        raise ValueError("未知 Podspec 交付方式")
+    if set(names) != expected:
         raise ValueError("TOS 库存不是渠道批准的精确资产集合")
     for asset in assets:
         if (not isinstance(asset.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", asset["sha256"]) or
@@ -134,14 +139,20 @@ def verify(root: Path, version: str | None = None, *, metadata_only=False, allow
             raise ValueError("SwiftPM TOS URL 身份不符")
     pod = read(root, podspec_name)
     versions = re.findall(r"^\s*s\.version\s*=\s*['\"]([^'\"]+)['\"]", pod, re.M)
-    sources = re.findall(r"^\s*s\.source\s*=\s*\{\s*:http\s*=>\s*['\"]([^'\"]+)['\"]\s*\}", pod, re.M)
-    if versions != [version] or sources != [base + "/" + combined.format(version=version)]:
+    source = re.findall(r"""^\s*s\.source\s*=\s*\{\s*:http\s*=>\s*['"]([^'"]+)['"](?:\s*,\s*:sha256\s*=>\s*['"]([0-9a-f]{64})['"])?\s*\}\s*$""", pod, re.M)
+    if versions != [version] or len(source) != 1 or source[0][0] != base + "/" + combined.format(version=version):
         raise ValueError("Podspec 版本或 TOS URL 不一致")
     if not metadata_only:
         if not fast and (state.get("schemaVersion") != 4 or state.get("distributionBackend") != "tos" or state.get("phase") not in {"FROZEN", "CLOSED"} or state["version"] != version):
             raise ValueError("TOS 状态 schema/phase/version 非法")
         assets = state["assets"]
-        by_name = verify_inventory(assets, channel, version)
+        delivery = state.get("podspecDelivery", "trunk")
+        by_name = verify_inventory(assets, channel, version, podspec_delivery=delivery)
+        if delivery == "tos":
+            if source[0][1] != by_name[combined.format(version=version)]["sha256"]:
+                raise ValueError("Podspec 的 SHA-256 与合包库存不符")
+            if hashlib.sha256((root / podspec_name).read_bytes()).hexdigest() != by_name[podspec_name]["sha256"]:
+                raise ValueError("公开仓 Podspec 与 TOS 库存摘要不符")
         # uploadInventorySha256 绑定整个私有冻结计划；单仓只可复算自身 channelInventorySha256。
         if not fast and (not isinstance(state.get("uploadInventorySha256"), str) or
                 not re.fullmatch(r"[0-9a-f]{64}", state["uploadInventorySha256"]) or
