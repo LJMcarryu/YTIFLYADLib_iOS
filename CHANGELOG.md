@@ -1,5 +1,9 @@
 # 版本记录
 
+## [6.6.2-beta.1] - 发布说明
+
+SDK 自动生成的请求 ID 已改为 `AD_<UUID>`。如需获取请求时间，请读取时间字段。自行传入请求 ID 的接入方无需调整。
+
 ## [6.6.0] - 发布说明
 
 <!-- ifly-release-status: {"version":"6.6.0","status":"FAST_UNVERIFIED","distribution":"tos","releaseUrl":"https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/fast-release-record.json"} -->
