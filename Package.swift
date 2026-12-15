@@ -19,8 +19,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "YTIFLYADLib",
-            url: "https://download-adsdk.voiceads.cn/ios_sdk/6.6.0/yt/YTIFLYADLib.xcframework.zip",
-            checksum: "bdc6ac61042ad5583f8d56b7984e632db59845ebcf5df8a409a198dae208e518"
+            url: "https://download-adsdk.voiceads.cn/ios_sdk/6.6.2-beta.1/yt/YTIFLYADLib.xcframework.zip",
+            checksum: "022f347ec5ce931189931a83f798be2177aa17dbeb319a0eb314149e6eab52b7"
         ),
         .target(
             name: "YTIFLYADLibResources",

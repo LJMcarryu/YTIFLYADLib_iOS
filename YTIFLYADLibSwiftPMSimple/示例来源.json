@@ -1,5 +1,5 @@
 {
-  "sdkVersion": "6.6.0",
+  "sdkVersion": "6.6.2-beta.1",
   "demoSourceCommit": "dfdacc7ed12900414968aae7d4747738828688ec",
   "demoSourceDirectory": "YTIFLYADLibSimple",
   "integration": "swiftpm",
