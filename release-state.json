@@ -2,7 +2,7 @@
   "podspecDelivery": "tos",
   "schemaVersion": 4,
   "distributionBackend": "tos",
-  "phase": "FROZEN",
+  "phase": "CLOSED",
   "version": "6.6.2-beta.1",
   "channel": "yt",
   "repository": "LJMcarryu/YTIFLYADLib_iOS",
@@ -42,5 +42,8 @@
       "sha256": "8160d39c181b76898f2a022473526cd508a2a16f12b274901377a8f6809f6ae2",
       "url": "https://download-adsdk.voiceads.cn/ios_sdk/6.6.2-beta.1/yt/YTIFLYADLib.podspec"
     }
-  ]
+  ],
+  "distributionRevisionId": "8ff370bcc7fbb00573ebf2ac295aec1cee8befb8cfed8caf038ae999c5b67dca",
+  "verifyReceiptSha256": "ccfd75cca3552a138680355426e69f9f4df7e89a9af3d20930177d41737074b7",
+  "tagCommit": "cc7ae848a38685fb38ff4aaebd82a073d580c5e3"
 }
